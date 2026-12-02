@@ -1,0 +1,19 @@
+apiVersion: platform.idplatformkit.io/v1alpha1
+kind: App
+metadata:
+  name: notes
+  namespace: demo-staging
+spec:
+  services:
+    db:
+      type: postgres
+  components:
+    api:
+      image: app
+      port: 8080
+      env:
+        DATABASE_URL: ${services.db.url}
+      expose:
+        path: /
+  images:
+    app: ghcr.io/idpk-test/notes@sha256:56194dcbf5e36579dc19b8f435cd138d82d4479807216f8489b5b5b8ee29ed45
